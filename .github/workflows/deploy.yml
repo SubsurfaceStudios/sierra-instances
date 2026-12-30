@@ -28,8 +28,8 @@ jobs:
           platforms: linux/amd64,linux/arm64,linux/arm
           push: true
           tags: |
-            ghcr.io/SubsurfaceStudios/sierra-instances:latest
-            ghcr.io/SubsurfaceStudios/sierra-instances:${{ github.sha }}
+            ghcr.io/subsurfacestudios/sierra-instances:latest
+            ghcr.io/subsurfacestudios/sierra-instances:${{ github.sha }}
           build-args: |
             SOURCE_SHA=${{ github.sha }}
             CREATED_ISO_TIMESTAMP=${{ github.event.repository.updated_at }}
