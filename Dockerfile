@@ -12,7 +12,7 @@ WORKDIR /build/
 ENV CGO_ENABLED=0 GOOS=${TARGETOS} GOARCH=${TARGETARCH}
 
 # install dependencies
-COPY go.mod go.com ./
+COPY go.mod go.sum ./
 RUN go mod download
 
 # copy source
