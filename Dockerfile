@@ -46,11 +46,11 @@ LABEL "org.opencontainers.image.authors" = "Rose <rose@subsurface.dev>"
 LABEL "org.opencontainers.image.url" = "https://github.com/SubsurfaceStudios/sierra-instances/pkgs/container/sierra-instances"
 LABEL "org.opencontainers.image.documentation" = "https://github.com/SubsurfaceStudios/sierra-instances#readme"
 LABEL "org.opencontainers.image.source" = "https://github.com/SubsurfaceStudios/sierra-instances"
-LABEL "org.opencontainers.image.version" = "v0.1.0"
 LABEL "org.opencontainers.image.revision" = "${SOURCE_SHA}"
 LABEL "org.opencontainers.image.vendor" = "Subsurface Studios <devs@subsurface.dev>"
 LABEL "org.opencontainers.image.title" = "Sierra Instances Service"
 LABEL "org.opencontainers.image.description" = "Service for handling Instance operations (i.e matchmaking) for the game Sierra by Subsurface Studios."
 
 # TODO
+# LABEL "org.opencontainers.image.version" = "..."
 # LABEL "org.opencontainers.image.licenses" = "..."
