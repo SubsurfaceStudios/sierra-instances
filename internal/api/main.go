@@ -16,10 +16,10 @@ func main() {
 		panic(fmt.Errorf("unable to connect to database: %w", err))
 	}
 
-	err = db.AutoMigrate(&models.RoomInstance{})
+	err = db.AutoMigrate(&models.Account{})
 
 	if err != nil {
-		panic(fmt.Errorf("unable to run migrations: %w", err))
+		panic(fmt.Errorf("unable to run account migrations: %w", err))
 	} else {
 		fmt.Printf("successfully connected to database")
 	}
