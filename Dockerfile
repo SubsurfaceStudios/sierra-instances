@@ -16,11 +16,14 @@ COPY go.mod go.sum ./
 RUN go mod download
 
 # copy source
-COPY main.go main.go
-COPY internal/ internal/
+COPY config /build/config
+COPY database /build/database
+COPY internal /build/internal
+COPY models /build/models
+COPY responses /build/responses
 
 # build
-RUN go build -o instance-service .
+RUN go build -o instance-service /build/internal/api
 
 # make the actual image
 FROM gcr.io/distroless/base-debian12 AS image
@@ -41,15 +44,15 @@ ENTRYPOINT [ "/instances/instance-service" ]
 
 # oci labels
 
-LABEL "org.opencontainers.image.created" = "${CREATED_ISO_TIMESTAMP}"
-LABEL "org.opencontainers.image.authors" = "Rose <rose@subsurface.dev>"
-LABEL "org.opencontainers.image.url" = "https://github.com/SubsurfaceStudios/sierra-instances/pkgs/container/sierra-instances"
-LABEL "org.opencontainers.image.documentation" = "https://github.com/SubsurfaceStudios/sierra-instances#readme"
-LABEL "org.opencontainers.image.source" = "https://github.com/SubsurfaceStudios/sierra-instances"
-LABEL "org.opencontainers.image.revision" = "${SOURCE_SHA}"
-LABEL "org.opencontainers.image.vendor" = "Subsurface Studios <devs@subsurface.dev>"
-LABEL "org.opencontainers.image.title" = "Sierra Instances Service"
-LABEL "org.opencontainers.image.description" = "Service for handling Instance operations (i.e matchmaking) for the game Sierra by Subsurface Studios."
+LABEL "org.opencontainers.image.created"="${CREATED_ISO_TIMESTAMP}"
+LABEL "org.opencontainers.image.authors"="Rose <rose@subsurface.dev>"
+LABEL "org.opencontainers.image.url"="https://github.com/SubsurfaceStudios/sierra-instances/pkgs/container/sierra-instances"
+LABEL "org.opencontainers.image.documentation"="https://github.com/SubsurfaceStudios/sierra-instances#readme"
+LABEL "org.opencontainers.image.source"="https://github.com/SubsurfaceStudios/sierra-instances"
+LABEL "org.opencontainers.image.revision"="${SOURCE_SHA}"
+LABEL "org.opencontainers.image.vendor"="Subsurface Studios <devs@subsurface.dev>"
+LABEL "org.opencontainers.image.title"="Sierra Instances Service"
+LABEL "org.opencontainers.image.description"="Service for handling Instance operations (i.e matchmaking) for the game Sierra by Subsurface Studios."
 
 # TODO
 # LABEL "org.opencontainers.image.version" = "..."
