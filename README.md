@@ -1,5 +1,8 @@
 # Sierra Instances Service
 
+[![deploy](https://github.com/SubsurfaceStudios/sierra-instances/actions/workflows/deploy.yml/badge.svg)](https://github.com/SubsurfaceStudios/sierra-instances/actions/workflows/deploy.yml)
+[![tests](https://github.com/SubsurfaceStudios/sierra-instances/actions/workflows/test.yml/badge.svg)](https://github.com/SubsurfaceStudios/sierra-instances/actions/workflows/test.yml)
+
 In-development modernized replacement for the `Instances` service of the
 [CompensationAPI](https://github.com/SubsurfaceStudios/CompensationAPI),
 which handles matchmaking, joining online players, and other related
