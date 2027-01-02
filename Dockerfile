@@ -16,11 +16,7 @@ COPY go.mod go.sum ./
 RUN go mod download
 
 # copy source
-COPY config /build/config
-COPY database /build/database
 COPY internal /build/internal
-COPY models /build/models
-COPY responses /build/responses
 
 # build
 RUN go build -o instance-service /build/internal/api
