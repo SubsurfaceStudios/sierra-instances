@@ -4,7 +4,7 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/SubsurfaceStudios/sierra-instances/responses"
+	"github.com/SubsurfaceStudios/sierra-common/responses"
 	"github.com/gin-gonic/gin"
 	"gorm.io/gorm"
 )

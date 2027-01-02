@@ -10,8 +10,8 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/SubsurfaceStudios/sierra-instances/config"
-	"github.com/SubsurfaceStudios/sierra-instances/database"
+	"github.com/SubsurfaceStudios/sierra-common/config"
+	"github.com/SubsurfaceStudios/sierra-common/database"
 	"github.com/SubsurfaceStudios/sierra-instances/internal/api/routes"
 	"gorm.io/gorm"
 )
@@ -35,15 +35,21 @@ func main() {
 	// begin serving initial routes in goroutine
 	go serve(server)
 
+	config.SetDefault("database_driver", "postgres")
+	driver := config.GetString("database_driver")
+	dsn := config.GetString("database_url")
+
+	if dsn == "" {
+		log.Fatal("unable to connect to database: database_url not specified")
+	}
+
 	// establish actual db connection
-	db, err := database.Connect(config)
+	db, err := database.Connect(driver, dsn)
 
 	// failure to establish db connection is fatal
 	if err != nil {
 		panic(fmt.Errorf("unable to connect to database: %w", err))
 	}
-
-	// TODO: migrations? might be worth handling them externally though
 
 	// wait for interrupt
 	quit := make(chan os.Signal, 1)
